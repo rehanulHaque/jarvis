@@ -1,15 +1,15 @@
-export function loadingDots() {
-    const P = [".  ", ".. ", "..."];
-    let x = 0;
+let loader: any;
+export function startLoading() {
+  const P = [".  ", ".. ", "..."];
+  let x = 0;
 
-    const loadingDots = setInterval(() => {
-        process.stdout.write(`\rLoading ${P[x++]}`);
-        x %= P.length;
-    }, 300);
+  loader = setInterval(() => {
+    process.stdout.write(`\Thinking ${P[x++]}`);
+    x %= P.length;
+  }, 300);
+}
 
-    setTimeout(() => {
-        clearInterval(loadingDots);
-        process.stdout.write('\rLoading complete!   \n');
-    }, 5000);
-
+export function stopLoading() {
+  clearInterval(loader);
+  process.stdout.write("\rDone!           \n");
 }

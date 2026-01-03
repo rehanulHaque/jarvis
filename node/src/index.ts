@@ -2,6 +2,7 @@ import "dotenv/config"
 import { explain } from "./functions/explain.js";
 import readline from 'readline'
 import { streamText } from "./utils/streamText.js";
+import { startLoading, stopLoading } from "./utils/loadingdots.js";
 
 const rl = readline.createInterface({
   input: process.stdin,
@@ -31,21 +32,5 @@ async function main() {
     }
   }
 }
-let loader: any;
-function startLoading() {
-  const P = [".  ", ".. ", "..."];
-  let x = 0;
 
-  loader = setInterval(() => {
-    process.stdout.write(`\Thinking ${P[x++]}`);
-    x %= P.length;
-  }, 300);
-}
-
-function stopLoading() {
-  clearInterval(loader);
-  process.stdout.write("\rDone!           \n");
-}
 main()
-
-// streamText("hello this is a test of the stream text function in nodejs and typescript ")
